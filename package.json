@@ -1,0 +1,77 @@
+{
+  "name": "cembly",
+  "displayName": "Cembly",
+  "description": "Inspect the assembly generated from C in VS Code, with function metrics and inline previews.",
+  "version": "0.1.0",
+  "publisher": "faressoula",
+  "icon": "images/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "cembly",
+    "c",
+    "assembly",
+    "asm",
+    "gcc",
+    "clang",
+    "simd",
+    "optimization"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:c"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cembly.peekAssembly",
+        "title": "Cembly: Peek Function Assembly"
+      },
+      {
+        "command": "cembly.cycleOptLevel",
+        "title": "Cembly: Cycle Optimization Level"
+      }
+    ],
+    "configuration": {
+      "title": "Cembly",
+      "properties": {
+        "cembly.compilerPath": {
+          "type": "string",
+          "default": "gcc",
+          "description": "Path to gcc or clang binary."
+        },
+        "cembly.optimizationLevel": {
+          "type": "string",
+          "enum": ["-O0", "-O1", "-O2", "-O3", "-Os"],
+          "default": "-O2",
+          "description": "Default optimization flag when compile_commands.json is not present."
+        },
+        "cembly.syntax": {
+          "type": "string",
+          "enum": ["intel", "att"],
+          "default": "intel",
+          "description": "Intel or AT&T syntax on x86 targets; other architectures use the compiler default."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.3.0"
+  }
+}
